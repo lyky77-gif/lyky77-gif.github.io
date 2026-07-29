@@ -1,4 +1,5 @@
 (() => {
+  const text = (key, values) => window.portfolioText ? window.portfolioText(key, values) : key;
   const canvas = document.querySelector("#game-board");
   if (!canvas) return;
 
@@ -74,10 +75,10 @@
     level = 1;
     updateStatus();
     draw();
-    setMessage("시작 버튼을 눌러 게임을 시작하세요.");
+    setMessage(text("snake.ready"));
     pauseButton.disabled = true;
     startButton.disabled = false;
-    startButton.textContent = "시작";
+    startButton.textContent = text("game.start");
   }
 
   function placeFood() {
@@ -114,16 +115,16 @@
     lastFrameAt = startedAt;
     startButton.disabled = true;
     pauseButton.disabled = false;
-    pauseButton.textContent = "일시정지";
-    setMessage("안전하게 오래 버텨 보세요.");
+    pauseButton.textContent = text("game.pause");
+    setMessage(text("snake.safe"));
     if (animationFrame === null) animationFrame = requestAnimationFrame(gameLoop);
   }
 
   function togglePause() {
     if (!running || gameOver) return;
     paused = !paused;
-    pauseButton.textContent = paused ? "계속하기" : "일시정지";
-    setMessage(paused ? "일시정지 중입니다." : "게임을 계속합니다.");
+    pauseButton.textContent = paused ? text("game.resume") : text("game.pause");
+    setMessage(paused ? text("snake.paused") : text("snake.resume"));
     if (!paused) lastStepAt = performance.now();
   }
 
@@ -166,7 +167,7 @@
     snake.unshift(nextHead);
     if (nextHead.x === food.x && nextHead.y === food.y) {
       food = placeFood();
-      setMessage("맛있게 먹었어요. 더 길어졌습니다!");
+      setMessage(text("snake.food"));
     } else {
       snake.pop();
     }
@@ -183,8 +184,8 @@
       gameOver = true;
       pauseButton.disabled = true;
       startButton.disabled = false;
-      startButton.textContent = "다시 시작";
-      setMessage("게임 오버! 다시 시작해 보세요.");
+      startButton.textContent = text("game.restart");
+      setMessage(text("snake.over"));
       return;
     }
     snake = [
@@ -197,7 +198,7 @@
     food = placeFood();
     startedAt = performance.now();
     lastFrameAt = startedAt;
-    setMessage(`충돌했어요. 남은 기회 ${lives}회`);
+    setMessage(text("snake.collision", { lives }));
   }
 
   function drawCell(cell, color, radius = 0.2) {

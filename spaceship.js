@@ -1,4 +1,5 @@
 (() => {
+  const text = (key, values) => window.portfolioText ? window.portfolioText(key, values) : key;
   const canvas = document.querySelector("#spaceship-board");
   if (!canvas) return;
 
@@ -48,9 +49,9 @@
     fireRequested = false;
     updateStatus();
     draw();
-    setMessage("시작 버튼을 눌러 우주선 게임을 시작하세요.");
+    setMessage(text("ship.ready"));
     startButton.disabled = false;
-    startButton.textContent = "시작";
+    startButton.textContent = text("game.start");
     pauseButton.disabled = true;
   }
 
@@ -76,7 +77,7 @@
       nextMoveAt: now + 350 + Math.random() * 650,
       nextAttackAt: now + 700 + Math.random() * 1100,
     };
-    setMessage(`적 ${defeated + 1}/${enemyLimit} 출현`);
+    setMessage(text("ship.spawn", { count: defeated + 1 }));
   }
 
   function startGame() {
@@ -86,15 +87,15 @@
     lastFrameAt = performance.now();
     startButton.disabled = true;
     pauseButton.disabled = false;
-    pauseButton.textContent = "일시정지";
+    pauseButton.textContent = text("game.pause");
     if (animationFrame === null) animationFrame = requestAnimationFrame(gameLoop);
   }
 
   function togglePause() {
     if (!running || gameOver || won) return;
     paused = !paused;
-    pauseButton.textContent = paused ? "계속하기" : "일시정지";
-    setMessage(paused ? "일시정지 중입니다." : `적 ${defeated + 1}/${enemyLimit} 대응 중`);
+    pauseButton.textContent = paused ? text("game.resume") : text("game.pause");
+    setMessage(paused ? text("ship.paused") : text("ship.resume", { count: defeated + 1 }));
     if (!paused) lastFrameAt = performance.now();
   }
 
@@ -126,11 +127,11 @@
       running = false;
       pauseButton.disabled = true;
       startButton.disabled = false;
-      startButton.textContent = "다시 시작";
-      setMessage("100대의 적을 모두 격추했습니다!");
+      startButton.textContent = text("game.restart");
+      setMessage(text("ship.win"));
     } else {
       nextEnemyAt = performance.now() + 450;
-      setMessage(`적 격추! 다음 적을 준비합니다. (${defeated}/${enemyLimit})`);
+      setMessage(text("ship.defeat", { count: defeated }));
     }
   }
 
@@ -144,10 +145,10 @@
       running = false;
       pauseButton.disabled = true;
       startButton.disabled = false;
-      startButton.textContent = "다시 시작";
-      setMessage("게임 오버! 우주선을 다시 출격시키세요.");
+      startButton.textContent = text("game.restart");
+      setMessage(text("ship.over"));
     } else {
-      setMessage(`피격되었습니다. 남은 목숨 ${lives}개`);
+      setMessage(text("ship.hit", { lives }));
     }
   }
 

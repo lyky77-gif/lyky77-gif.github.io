@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
     <script src="game.js" defer></script>
+    <script src="spaceship.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -33,7 +34,7 @@
       <section id="about" class="content-section" aria-labelledby="about-title">
         <p class="eyebrow">About</p>
         <h2 id="about-title">안녕하세요, 이경훈입니다.</h2>
-        <p>삼성전자 MX 사업부에서 스마트폰 SW 개발을 10년째 이어가고 있습니다.</p>
+        <p>삼성전자 MX 사업부에서 스마트폰 SW 개발을 10년째 이어가고 있습니다. 모뎀 프로토콜 개발자로서 모바일 연결 경험을 다듬고 있습니다.</p>
       </section>
 
       <section id="experience" class="content-section split-section" aria-labelledby="experience-title">
@@ -76,6 +77,30 @@
             <button class="direction-button direction-down" type="button" data-direction="down" aria-label="아래로 이동">▼</button>
             <button class="direction-button direction-right" type="button" data-direction="right" aria-label="오른쪽으로 이동">▶</button>
           </div>
+        </div>
+        <div class="game-shell spaceship-shell" aria-labelledby="spaceship-title">
+          <div class="game-heading">
+            <p class="eyebrow">Spaceship</p>
+            <h2 id="spaceship-title">우주선을 지켜 주세요.</h2>
+            <p>적을 한 대씩 격추해 100대를 모두 물리치세요.</p>
+          </div>
+          <div class="game-status" aria-live="polite">
+            <span>처치 <strong id="spaceship-defeated">0/100</strong></span>
+            <span>목숨 <strong id="spaceship-lives">3</strong></span>
+          </div>
+          <canvas id="spaceship-board" width="480" height="300" aria-label="우주선 게임 보드"></canvas>
+          <p id="spaceship-message" class="game-message">시작 버튼을 눌러 우주선 게임을 시작하세요.</p>
+          <div class="game-actions">
+            <button id="spaceship-start" class="game-button" type="button">시작</button>
+            <button id="spaceship-pause" class="game-button game-button-secondary" type="button" disabled>일시정지</button>
+            <button id="spaceship-restart" class="game-button game-button-secondary" type="button">재시작</button>
+          </div>
+          <div class="spaceship-controls" aria-label="우주선 조작 버튼">
+            <button class="direction-button" type="button" data-spaceship-direction="left" aria-label="왼쪽으로 이동">◀</button>
+            <button class="direction-button" type="button" data-spaceship-fire="true" aria-label="발사">발사</button>
+            <button class="direction-button" type="button" data-spaceship-direction="right" aria-label="오른쪽으로 이동">▶</button>
+          </div>
+          <p class="game-help">이동: ← → 또는 A/D · 발사: Space · 일시정지: P</p>
         </div>
       </section>
     </main>

@@ -213,7 +213,7 @@
   }
 
   function draw() {
-    context.fillStyle = "#173e4d";
+    context.fillStyle = "#171717";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.strokeStyle = "rgb(255 255 255 / 8%)";
     for (let x = 1; x < columns; x += 1) {
@@ -228,9 +228,9 @@
       context.lineTo(canvas.width, y * cellHeight);
       context.stroke();
     }
-    drawCell(food, "#ffd27d", 0.5);
-    if (enemy && performance.now() >= enemyHiddenUntil) drawCell(enemy, "#f5a45b", 0.35);
-    snake.forEach((segment, index) => drawCell(segment, index === 0 ? "#e88779" : "#bfe8e2", 0.35));
+    drawCell(food, "#f5f5f5", 0.5);
+    if (enemy && performance.now() >= enemyHiddenUntil) drawCell(enemy, "#9a9a9a", 0.35);
+    snake.forEach((segment, index) => drawCell(segment, index === 0 ? "#ffffff" : "#bdbdbd", 0.35));
   }
 
   function updateEnemy(now) {

@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
-  --ink: #19324a;
-  --muted: #5d7281;
-  --paper: #fffaf0;
-  --sea: #bfe8e2;
-  --sun: #ffd27d;
-  --citrus: #f5a45b;
-  --coral: #e88779;
+  --ink: #171717;
+  --muted: #666666;
+  --paper: #f7f7f7;
+  --sea: #d9d9d9;
+  --sun: #ededed;
+  --citrus: #9a9a9a;
+  --coral: #303030;
   --white: #ffffff;
   font-family: "Segoe UI", "Noto Sans KR", sans-serif;
 }
@@ -15,7 +15,7 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.7; }
 a { color: inherit; }
-.site-header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1.25rem, 5vw, 5rem); background: rgb(255 250 240 / 88%); backdrop-filter: blur(12px); }
+.site-header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1.25rem, 5vw, 5rem); background: rgb(247 247 247 / 88%); backdrop-filter: blur(12px); }
 .brand { font-weight: 800; text-decoration: none; letter-spacing: .08em; }
 .site-nav { display: flex; gap: 1.25rem; align-items: center; }
 .site-nav a { text-decoration: none; font-weight: 700; }
@@ -44,7 +44,7 @@ h2 { font-size: clamp(2rem, 5vw, 4rem); }
 
 @media (max-width: 42rem) {
   .menu-toggle { display: block; }
-  .site-nav { display: none; position: absolute; top: 100%; right: 1.25rem; left: 1.25rem; flex-direction: column; align-items: stretch; padding: 1rem; border-radius: 1rem; background: var(--white); box-shadow: 0 1rem 2rem rgb(25 50 74 / 12%); }
+  .site-nav { display: none; position: absolute; top: 100%; right: 1.25rem; left: 1.25rem; flex-direction: column; align-items: stretch; padding: 1rem; border-radius: 1rem; background: var(--white); box-shadow: 0 1rem 2rem rgb(0 0 0 / 12%); }
   .site-nav.is-open { display: flex; }
   .site-nav a { padding: .4rem .6rem; }
   .hero, .content-section, .games-card { width: min(100% - 2rem, 72rem); }
@@ -59,10 +59,10 @@ h2 { font-size: clamp(2rem, 5vw, 4rem); }
 
 .game-section { display: grid; grid-template-columns: minmax(12rem, .7fr) minmax(20rem, 1.3fr); align-items: start; gap: clamp(1.5rem, 5vw, 4rem); }
 .game-heading { padding-top: 1rem; }
-.game-shell { padding: 1rem; border-radius: 1.5rem; background: rgb(255 255 255 / 72%); box-shadow: 0 .8rem 2rem rgb(25 50 74 / 10%); }
+.game-shell { padding: 1rem; border-radius: 1.5rem; background: rgb(255 255 255 / 72%); box-shadow: 0 .8rem 2rem rgb(0 0 0 / 10%); }
 .game-status { display: flex; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; color: var(--muted); font-size: .82rem; }
 .game-status strong { color: var(--ink); font-size: 1.05rem; }
-#game-board { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border: .25rem solid var(--ink); border-radius: 1rem; background: #173e4d; image-rendering: pixelated; }
+#game-board { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border: .25rem solid var(--ink); border-radius: 1rem; background: #171717; image-rendering: pixelated; }
 .game-message { min-height: 1.7em; margin: .75rem 0; color: var(--muted); font-size: .85rem; text-align: center; }
 .game-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
 .game-button, .direction-button { border: 0; border-radius: 999px; color: var(--white); background: var(--ink); font: inherit; font-weight: 800; cursor: pointer; touch-action: manipulation; }
@@ -81,3 +81,9 @@ h2 { font-size: clamp(2rem, 5vw, 4rem); }
   .game-section { grid-template-columns: 1fr; }
   .game-heading { padding-top: 0; }
 }
+
+.spaceship-shell { display: grid; gap: .75rem; background: var(--white); }
+.spaceship-shell .game-heading { padding-top: 0; }
+#spaceship-board { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border: .25rem solid var(--ink); border-radius: 1rem; background: #171717; image-rendering: pixelated; }
+.spaceship-controls { display: flex; justify-content: center; gap: .5rem; }
+.game-help { margin: 0; color: var(--muted); font-size: .78rem; text-align: center; }

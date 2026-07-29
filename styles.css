@@ -56,3 +56,28 @@ h2 { font-size: clamp(2rem, 5vw, 4rem); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.game-section { display: grid; grid-template-columns: minmax(12rem, .7fr) minmax(20rem, 1.3fr); align-items: start; gap: clamp(1.5rem, 5vw, 4rem); }
+.game-heading { padding-top: 1rem; }
+.game-shell { padding: 1rem; border-radius: 1.5rem; background: rgb(255 255 255 / 72%); box-shadow: 0 .8rem 2rem rgb(25 50 74 / 10%); }
+.game-status { display: flex; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; color: var(--muted); font-size: .82rem; }
+.game-status strong { color: var(--ink); font-size: 1.05rem; }
+#game-board { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border: .25rem solid var(--ink); border-radius: 1rem; background: #173e4d; image-rendering: pixelated; }
+.game-message { min-height: 1.7em; margin: .75rem 0; color: var(--muted); font-size: .85rem; text-align: center; }
+.game-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.game-button, .direction-button { border: 0; border-radius: 999px; color: var(--white); background: var(--ink); font: inherit; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+.game-button { padding: .6rem 1rem; }
+.game-button:hover, .game-button:focus-visible, .direction-button:hover, .direction-button:focus-visible { background: var(--coral); }
+.game-button:disabled { cursor: not-allowed; opacity: .45; }
+.game-button-secondary { color: var(--ink); background: var(--sea); }
+.direction-pad { display: grid; grid-template-columns: repeat(3, 3rem); grid-template-rows: repeat(2, 3rem); justify-content: center; gap: .35rem; margin: 1rem auto .25rem; }
+.direction-button { width: 3rem; height: 3rem; }
+.direction-up { grid-column: 2; }
+.direction-left { grid-column: 1; grid-row: 2; }
+.direction-down { grid-column: 2; grid-row: 2; }
+.direction-right { grid-column: 3; grid-row: 2; }
+
+@media (max-width: 52rem) {
+  .game-section { grid-template-columns: 1fr; }
+  .game-heading { padding-top: 0; }
+}
